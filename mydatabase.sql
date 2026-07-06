@@ -145,8 +145,65 @@ INNER JOIN enrollment
 ON student.student_id = enrollment.student_id
 INNER JOIN course
 ON enrollment.course_id = course.course_id;
--- constraints
 ALTER TABLE course
 MODIFY name VARCHAR(100) NOT NULL;
 ALTER TABLE student
 ADD email VARCHAR(100);
+ALTER TABLE student
+ADD phone_number int;
+ALTER TABLE student
+MODIFY COLUMN phone_number VARCHAR(100);
+use student;
+ALTER TABLE student
+DROP COLUMN age;
+-- rename
+ALTER TABLE course RENAME TO courses;
+-- constraints
+
+ALTER TABLE courses
+ADD CONSTRAINT chk_credit_hour CHECK (credit_hour >=1);
+-- --UPDATE COMMANDS---
+-- update phone number
+UPDATE student
+SET phone_number = '555-9999'
+WHERE student_id=1;
+SELECT *FROM student;
+use student;
+UPDATE student 
+SET phone_number = CASE student_id
+WHEN 1 THEN '9827394901'
+WHEN 2 THEN '9827394900'
+WHEN 3 THEN '9811017985'
+WHEN 4 THEN '9842128242'
+END
+WHERE student_id IN (1,2,3,4);
+SELECT *FROM student;
+ALTER TABLE student
+ADD age int;
+UPDATE student 
+SET age = CASE student_id
+WHEN 1 THEN 22
+WHEN 2 THEN 21
+WHEN 3 THEN 20
+WHEN 4 THEN 19
+END
+WHERE student_id IN (1,2,3,4);
+UPDATE student
+SET age=23,
+email='bob.j@newemail.com'
+WHERE student_id=2;
+UPDATE courses
+SET credit_hour= credit_hour + 1
+WHERE credit_hour=3;
+SELECT *FROM courses;
+-- updating students--
+UPDATE student
+SET email=LOWER(email);
+UPDATE courses
+SET credit_hour=5
+WHERE name='DSA';
+SELECT *FROM student;
+-- DELETE COMMANDS--
+--delete hridaya
+DELETE FROM student
+WHERE name='Hridaya Shrestha';
